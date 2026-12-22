@@ -3,37 +3,49 @@
 }
 body {
   font-family: system-ui, sans-serif;
-  background: #f4f5f7;
-  color: #222;
-  max-width: 800px;
-  margin: auto;
+  background: #eef0f3;
+  color: #111;
+  margin: 0;
   padding: 16px;
   line-height: 1.5;
+  transition: padding 0.3s;
+}
+main {
+  max-width: 760px;
+  margin: auto;
 }
 h1 {
   font-size: 1.6rem;
 }
 h2 {
-  font-size: 1.1rem;
-  margin-top: 0;
+  font-size: 1.15rem;
+  margin: 0 0 8px;
 }
 section {
   background: white;
-  border: 1px solid #ddd;
+  border: 1px solid #ccc;
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 16px;
+}
+label {
+  display: block;
+  margin-top: 8px;
 }
 input,
 select,
 button {
   font: inherit;
   padding: 6px 10px;
-  border: 1px solid #bbb;
+  border: 1px solid #999;
   border-radius: 6px;
-}
-input {
   max-width: 100%;
+}
+#prices,
+#question,
+#apiKey {
+  width: 100%;
+  margin-bottom: 8px;
 }
 button {
   background: #2563eb;
@@ -41,44 +53,153 @@ button {
   color: white;
   cursor: pointer;
 }
-button:hover {
-  background: #1d4ed8;
+.hint {
+  margin: 0 0 8px;
+  color: #555;
 }
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 #cards {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 10px;
   margin-bottom: 12px;
 }
-#cards div {
-  flex: 1 1 180px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 12px;
+.card {
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 12px;
 }
-#rod {
+.card p {
+  margin: 0;
+}
+.rank {
+  background: #555;
+  color: white;
+  border-radius: 12px;
+  padding: 0 10px;
+  font-weight: bold;
+}
+.money {
+  margin-left: auto;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+.place1 {
+  border-color: #b45309;
+  background: #fef3c7;
+}
+.place1 .rank {
+  background: #b45309;
+}
+.place2 {
+  border-color: #64748b;
+  background: #f1f5f9;
+}
+.place2 .rank {
+  background: #64748b;
+}
+.place3 {
+  border-color: #9a3412;
+  background: #fff7ed;
+}
+.place3 .rank {
+  background: #9a3412;
+}
+
+.rod {
   display: flex;
-  min-height: 40px;
-  margin: 12px 0;
-  background: #eee;
+  height: 34px;
+  margin: 8px 0;
+  background: #ddd;
   border-radius: 6px;
   overflow: hidden;
 }
-#rod div {
+.rod div {
   color: white;
+  font-weight: bold;
   text-align: center;
-  line-height: 40px;
+  line-height: 34px;
   border-right: 2px solid white;
 }
 pre {
-  height: 200px;
+  max-height: 220px;
   overflow: auto;
   background: #f8f8f8;
-  border: 1px solid #ddd;
+  border: 1px solid #ccc;
   border-radius: 6px;
   padding: 8px;
 }
+pre:empty {
+  display: none;
+}
+
+#openChat {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+}
+#drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  max-width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-left: 1px solid #999;
+  padding: 16px;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.3s,
+    visibility 0.3s;
+}
+#drawer .top {
+  justify-content: space-between;
+}
 #chat {
-  min-height: 60px;
+  flex: 1;
+  overflow: auto;
   margin-bottom: 8px;
+}
+#chat p {
+  white-space: pre-wrap;
+}
+.chat-open #drawer {
+  transform: none;
+  visibility: visible;
+}
+.chat-open #openChat {
+  display: none;
+}
+@media (min-width: 900px) {
+  body.chat-open {
+    padding-right: 376px;
+  }
+}
+#times {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+#times th,
+#times td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  text-align: right;
+}
+#times th {
+  background: #e5e7eb;
+}
+#times tr:nth-child(odd) td {
+  background: #f8f8f8;
 }

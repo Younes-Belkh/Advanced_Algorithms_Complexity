@@ -28,6 +28,11 @@ document.getElementById("preset").addEventListener("change", loadPreset)
 document.getElementById("algo").addEventListener("change", resetSteps)
 document.getElementById("prices").addEventListener("input", resetSteps)
 document.getElementById("length").addEventListener("input", resetSteps)
+document.getElementById("save").addEventListener("click", saveResults)
+document.getElementById("compare").addEventListener("click", compareTimes)
+document.getElementById("ask").addEventListener("click", askQuestion)
+document.getElementById("openChat").addEventListener("click", openChat)
+document.getElementById("closeChat").addEventListener("click", closeChat)
 
 function readPrices() {
   let parts = document.getElementById("prices").value.split(",")
@@ -57,11 +62,42 @@ function isInputValid(prices, n) {
 }
 
 function showResult(cardId, name, algo, prices, n) {
-  let start = performance.now()
   let result = algo(prices, n, null)
-  let time = performance.now() - start
+  let time = measureTime(algo, prices, n)
 
-  document.getElementById(cardId).textContent = name + ": " + result.best + " [" + result.cuts + "] in " + time.toFixed(3) + " ms"
+  document.getElementById(cardId).textContent = name + ": " + result.best + " [" + result.cuts + "] in " + time + " ms"
+  document.getElementById(cardId + "Money").textContent = result.best
+  drawRod(cardId + "Rod", result.cuts)
+
+  return { cardId: cardId, revenue: result.best, time: Number(time) }
+}
+
+function compareResults(a, b) {
+  if (a.revenue !== b.revenue) {
+    return b.revenue - a.revenue
+  }
+  return a.time - b.time
+}
+
+function rankResults(results) {
+  let places = ["1st", "2nd", "3rd"]
+  results.sort(compareResults)
+
+  for (let i = 0; i < results.length; i++) {
+    let cardId = results[i].cardId
+    document.getElementById(cardId + "Rank").textContent = places[i]
+    document.getElementById(cardId + "Box").className = "card place" + (i + 1)
+    document.getElementById(cardId + "Box").style.order = i + 1
+  }
+}
+
+function skipBrute() {
+  document.getElementById("bruteCard").textContent = "Brute force: skipped, N too big"
+  document.getElementById("bruteCardMoney").textContent = "-"
+  document.getElementById("bruteCardRank").textContent = "-"
+  document.getElementById("bruteCardRod").innerHTML = ""
+  document.getElementById("bruteCardBox").className = "card"
+  document.getElementById("bruteCardBox").style.order = 4
 }
 
 function runAll() {
@@ -71,13 +107,15 @@ function runAll() {
     return
   }
 
+  let results = []
   if (n <= BRUTE_LIMIT) {
-    showResult("bruteCard", "Brute force", bruteForce, prices, n)
+    results.push(showResult("bruteCard", "Brute force", bruteForce, prices, n))
   } else {
-    document.getElementById("bruteCard").textContent = "Brute force: skipped, N too big"
+    skipBrute()
   }
-  showResult("greedyCard", "Greedy", greedy, prices, n)
-  showResult("dpCard", "DP", dynamic, prices, n)
+  results.push(showResult("greedyCard", "Greedy", greedy, prices, n))
+  results.push(showResult("dpCard", "DP", dynamic, prices, n))
+  rankResults(results)
 }
 
 function buildSteps() {
@@ -101,8 +139,8 @@ function buildSteps() {
   }
 }
 
-function drawRod(cuts) {
-  let rod = document.getElementById("rod")
+function drawRod(rodId, cuts) {
+  let rod = document.getElementById(rodId)
   rod.innerHTML = ""
   let used = 0
 
@@ -135,7 +173,7 @@ function showStep() {
   log.scrollTop = log.scrollHeight
 
   if (currentStep >= 0) {
-    drawRod(steps[currentStep].cuts)
+    drawRod("rod", steps[currentStep].cuts)
   } else {
     document.getElementById("rod").innerHTML = ""
   }
@@ -167,4 +205,11 @@ function resetSteps() {
 function loadPreset() {
   document.getElementById("prices").value = document.getElementById("preset").value
   resetSteps()
+}
+function openChat() {
+  document.body.classList.add("chat-open")
+}
+
+function closeChat() {
+  document.body.classList.remove("chat-open")
 }

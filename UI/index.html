@@ -1,67 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rod Cutting Visualizer</title>
-    <link rel="stylesheet" href="./css/style.css">
-    <script defer src="../functions/bruteForce.js"></script>
-    <script defer src="../functions/greedy.js"></script>
-    <script defer src="../functions/dynamic.js"></script>
-    <script defer src="../main.js"></script>
-  </head>
-  <body>
-    <h1>Rod Cutting Visualizer</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rod Cutting Visualizer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="../functions/bruteForce.js"></script>
+  <script defer src="../functions/greedy.js"></script>
+  <script defer src="../functions/dynamic.js"></script>
+  <script defer src="../helpers/extras.js"></script>
+  <script defer src="../helpers/assistant.js"></script>
+  <script defer src="../main.js"></script>
+</head>
+<body>
+  <button id="openChat">Assistant</button>
 
-    <section>
-      <h2>Input</h2>
-      <label
-        >Preset
-        <select id="preset">
-          <option value="1,5,8,9,10,17,17,20,24,30">Homework sheet</option>
-          <option value="1,5,8,9">Greedy fails</option>
-        </select>
-      </label>
-      <p>
-        <label
-          >Prices (length 1 to N, comma separated)<br />
-          <input id="prices" size="50" value="1,5,8,9,10,17,17,20,24,30"
-        /></label>
-      </p>
-      <label
-        >Rod length N <input id="length" type="number" min="1" value="4"
-      /></label>
-      <button id="run">Run</button>
-    </section>
+  <main>
+  <h1>Rod Cutting Visualizer</h1>
 
-    <section>
-      <h2>Results</h2>
-      <div id="cards">
-        <div id="bruteCard">Brute force: -</div>
-        <div id="greedyCard">Greedy: -</div>
-        <div id="dpCard">DP: -</div>
+  <section>
+    <h2>1. Enter your data</h2>
+    <label for="preset">Preset</label>
+    <select id="preset">
+      <option value="1,5,8,9,10,17,17,20,24,30">Homework sheet</option>
+      <option value="1,5,8,9">Counterexample: greedy is not optimal (N=4)</option>
+    </select>
+    <label for="prices">Prices for lengths 1, 2, 3... (comma separated)</label>
+    <input id="prices" value="1,5,8,9,10,17,17,20,24,30">
+    <label for="length">Rod length N</label>
+    <input id="length" type="number" min="1" value="4">
+    <button id="run">Solve</button>
+  </section>
+
+  <section>
+    <h2>2. Results and comparison</h2>
+    <p class="hint">Ranked by revenue, then by speed.</p>
+    <div id="cards">
+      <div class="card" id="bruteCardBox">
+        <div class="top"><span class="rank" id="bruteCardRank">-</span> <strong>Brute force</strong> <span class="money" id="bruteCardMoney">-</span></div>
+        <div class="rod" id="bruteCardRod"></div>
+        <p id="bruteCard">Press Solve</p>
       </div>
-      <button id="save">Save results</button>
-    </section>
+      <div class="card" id="greedyCardBox">
+        <div class="top"><span class="rank" id="greedyCardRank">-</span> <strong>Greedy</strong> <span class="money" id="greedyCardMoney">-</span></div>
+        <div class="rod" id="greedyCardRod"></div>
+        <p id="greedyCard">Press Solve</p>
+      </div>
+      <div class="card" id="dpCardBox">
+        <div class="top"><span class="rank" id="dpCardRank">-</span> <strong>Dynamic programming</strong> <span class="money" id="dpCardMoney">-</span></div>
+        <div class="rod" id="dpCardRod"></div>
+        <p id="dpCard">Press Solve</p>
+      </div>
+    </div>
+    <button id="save">Save results</button>
+    <button id="compare">Compare times from 1 to N</button>
+    <table id="times"></table>
+  </section>
 
-    <section>
-      <h2>Step by step</h2>
-      <select id="algo">
-        <option value="brute">Brute force</option>
-        <option value="greedy">Greedy</option>
-        <option value="dp">Dynamic programming</option>
-      </select>
-      <button id="prev">Previous</button>
-      <button id="next">Next</button>
-      <div id="rod"></div>
-      <pre id="log"></pre>
-    </section>
+  <section>
+    <h2>3. Watch it step by step</h2>
+    <select id="algo">
+      <option value="brute">Brute force</option>
+      <option value="greedy">Greedy</option>
+      <option value="dp">Dynamic programming</option>
+    </select>
+    <button id="prev">Previous</button>
+    <button id="next">Next</button>
+    <div class="rod" id="rod"></div>
+    <pre id="log"></pre>
+  </section>
+  </main>
 
-    <section>
-      <h2>Assistant</h2>
-      <div id="chat"></div>
-      <input id="question" placeholder="Ask about the algorithms" />
-      <button id="ask">Send</button>
-    </section>
-  </body>
+  <aside id="drawer">
+    <div class="top"><h2>Assistant</h2> <button id="closeChat">Close</button></div>
+    <label for="apiKey">Groq API key (not saved)</label>
+    <input id="apiKey" type="password" autocomplete="off">
+    <div id="chat"></div>
+    <input id="question" placeholder="Example: is greedy optimal?">
+    <button id="ask">Send</button>
+  </aside>
+</body>
 </html>
