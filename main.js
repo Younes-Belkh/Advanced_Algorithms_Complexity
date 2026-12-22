@@ -30,9 +30,11 @@ document.getElementById("prices").addEventListener("input", resetSteps)
 document.getElementById("length").addEventListener("input", resetSteps)
 document.getElementById("save").addEventListener("click", saveResults)
 document.getElementById("compare").addEventListener("click", compareTimes)
-document.getElementById("ask").addEventListener("click", askQuestion)
 document.getElementById("openChat").addEventListener("click", openChat)
 document.getElementById("closeChat").addEventListener("click", closeChat)
+document.getElementById("chatForm").addEventListener("submit", sendMessage)
+document.getElementById("apiKey").addEventListener("input", saveKey)
+document.getElementById("resizer").addEventListener("pointerdown", startResize)
 
 function readPrices() {
   let parts = document.getElementById("prices").value.split(",")
@@ -213,3 +215,43 @@ function openChat() {
 function closeChat() {
   document.body.classList.remove("chat-open")
 }
+
+function sendMessage(event) {
+  event.preventDefault() // stops the page from reloading
+  askQuestion()
+}
+
+function saveKey() {
+  localStorage.setItem("groqKey", document.getElementById("apiKey").value)
+}
+
+function loadKey() {
+  document.getElementById("apiKey").value = localStorage.getItem("groqKey") || ""
+}
+
+function resizeChat(event) {
+  let width = window.innerWidth - event.clientX
+  if (width < 300) {
+    width = 300
+  }
+  if (width > window.innerWidth * 0.7) {
+    width = window.innerWidth * 0.7
+  }
+  document.documentElement.style.setProperty("--chat-width", width + "px")
+}
+
+function stopResize() {
+  document.body.style.transition = ""
+  document.body.style.userSelect = ""
+  window.removeEventListener("pointermove", resizeChat)
+  window.removeEventListener("pointerup", stopResize)
+}
+
+function startResize() {
+  document.body.style.transition = "none"
+  document.body.style.userSelect = "none"
+  window.addEventListener("pointermove", resizeChat)
+  window.addEventListener("pointerup", stopResize)
+}
+
+loadKey()
