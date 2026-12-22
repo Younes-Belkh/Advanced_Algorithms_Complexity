@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rod Cutting Visualizer</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script defer src="../functions/bruteForce.js"></script>
+    <script defer src="../functions/greedy.js"></script>
+    <script defer src="../functions/dynamic.js"></script>
+    <script defer src="../main.js"></script>
+  </head>
+  <body>
+    <h1>Rod Cutting Visualizer</h1>
+
+    <section>
+      <h2>Input</h2>
+      <label
+        >Preset
+        <select id="preset">
+          <option value="1,5,8,9,10,17,17,20,24,30">Homework sheet</option>
+          <option value="1,5,8,9">Greedy fails</option>
+        </select>
+      </label>
+      <p>
+        <label
+          >Prices (length 1 to N, comma separated)<br />
+          <input id="prices" size="50" value="1,5,8,9,10,17,17,20,24,30"
+        /></label>
+      </p>
+      <label
+        >Rod length N <input id="length" type="number" min="1" value="4"
+      /></label>
+      <button id="run">Run</button>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <div id="cards">
+        <div id="bruteCard">Brute force: -</div>
+        <div id="greedyCard">Greedy: -</div>
+        <div id="dpCard">DP: -</div>
+      </div>
+      <button id="save">Save results</button>
+    </section>
+
+    <section>
+      <h2>Step by step</h2>
+      <select id="algo">
+        <option value="brute">Brute force</option>
+        <option value="greedy">Greedy</option>
+        <option value="dp">Dynamic programming</option>
+      </select>
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+      <div id="rod"></div>
+      <pre id="log"></pre>
+    </section>
+
+    <section>
+      <h2>Assistant</h2>
+      <div id="chat"></div>
+      <input id="question" placeholder="Ask about the algorithms" />
+      <button id="ask">Send</button>
+    </section>
+  </body>
+</html>
